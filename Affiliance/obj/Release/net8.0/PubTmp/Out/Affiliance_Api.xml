@@ -1,0 +1,806 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Affiliance_Api</name>
+    </assembly>
+    <members>
+        <member name="T:Affiliance_Api.Controllers.AccountController">
+            <summary>
+            Controller for managing user account operations including registration, login, and logout.
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AccountController.#ctor(Affiliance_core.interfaces.IAccountService,Affiliance_core.interfaces.IServicesManager)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Affiliance_Api.Controllers.AccountController"/> class.
+            </summary>
+            <param name="accountService">The account service for handling account operations.</param>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AccountController.RegisterMarketer(Affiliance_core.Dto.AccountDto.MarketerRegisterDto)">
+            <summary>
+            Registers a new marketer account.
+            </summary>
+            <param name="dto">The marketer registration data including email, password, full name, phone number, and national ID image.</param>
+            <returns>
+            Returns <see cref="T:Microsoft.AspNetCore.Mvc.OkObjectResult"/> with the user ID on successful registration,
+            or <see cref="T:Microsoft.AspNetCore.Mvc.BadRequestObjectResult"/> if registration fails.
+            </returns>
+            <response code="200">Marketer registered successfully.</response>
+            <response code="400">Invalid input or registration failed.</response>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AccountController.Login(Affiliance_core.Dto.AccountDto.LoginDto)">
+            <summary>
+            Authenticates a marketer,Company and returns JWT and refresh tokens.
+            </summary>
+            <param name="dto">The login credentials containing email and password.</param>
+            <returns>
+            Returns <see cref="T:Microsoft.AspNetCore.Mvc.OkObjectResult"/> with authentication tokens on successful login,
+            or <see cref="T:Microsoft.AspNetCore.Mvc.BadRequestObjectResult"/> if login fails.
+            </returns>
+            <response code="200">Login successful. Returns JWT token and refresh token.</response>
+            <response code="400">Invalid credentials or login failed.</response>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AccountController.Logout">
+            <summary>
+            Logs out the currently authenticated user by invalidating their refresh token.
+            </summary>
+            <returns>
+            Returns <see cref="T:Microsoft.AspNetCore.Mvc.OkObjectResult"/> on successful logout,
+            <see cref="T:Microsoft.AspNetCore.Mvc.UnauthorizedResult"/> if user is not authenticated,
+            or <see cref="T:Microsoft.AspNetCore.Mvc.BadRequestObjectResult"/> if logout fails.
+            </returns>
+            <response code="200">User logged out successfully.</response>
+            <response code="401">User is not authenticated.</response>
+            <response code="400">Logout operation failed.</response>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AccountController.RegisterCampany(Affiliance_core.Dto.AccountDto.CompanyRegisterDto)">
+            <summary>
+            Registers a new company account.
+            </summary>
+            <param name="dto">The company registration data including documents and profile info.</param>
+            <returns>Returns the registration result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AccountController.ChangePasswordAsync(Affiliance_core.Dto.AccountDto.ChangePasswordDto)">
+            <summary>
+            Changes the password for a user account.
+            </summary>
+            <param name="dto">The current and new password details.</param>
+            <returns>Returns the change password result.</returns>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.AnalyticsController">
+            <summary>
+            Controller for analytics and reporting including company-level and admin platform-level analytics.
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AnalyticsController.GetCompanyAnalytics(Affiliance_core.Dto.AnalyticsDto.AnalyticsFilterDto,System.Nullable{System.Int32})">
+            <summary>
+            Gets analytics overview for a company. Company users see their own data; Admin can specify a companyId.
+            </summary>
+            <param name="filter">Date range and grouping filters.</param>
+            <param name="companyId">Optional company ID (Admin only). Ignored for Company users.</param>
+            <returns>Returns company-level analytics data.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AnalyticsController.GetMarketerPerformance(Affiliance_core.Dto.AnalyticsDto.AnalyticsFilterDto,System.Nullable{System.Int32})">
+            <summary>
+            Gets performance data of marketers working with a company. Company users see their own data; Admin can specify a companyId.
+            </summary>
+            <param name="filter">Date range and grouping filters.</param>
+            <param name="companyId">Optional company ID (Admin only). Ignored for Company users.</param>
+            <returns>Returns marketer performance metrics.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AnalyticsController.GetConversionFunnel(System.Int32,Affiliance_core.Dto.AnalyticsDto.AnalyticsFilterDto)">
+            <summary>
+            Gets the conversion funnel for a specific campaign (Company or Admin).
+            </summary>
+            <param name="campaignId">The campaign ID.</param>
+            <param name="filter">Date range filters.</param>
+            <returns>Returns conversion funnel stages data.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AnalyticsController.GetPlatformOverview">
+            <summary>
+            Gets platform-wide overview analytics (Admin only).
+            </summary>
+            <returns>Returns overall platform statistics.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AnalyticsController.GetRevenueBreakdown(Affiliance_core.Dto.AnalyticsDto.AnalyticsFilterDto)">
+            <summary>
+            Gets revenue breakdown analytics (Admin only).
+            </summary>
+            <param name="filter">Date range and grouping filters.</param>
+            <returns>Returns revenue breakdown data.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.AnalyticsController.GetTopPerformers(System.Int32)">
+            <summary>
+            Gets top-performing marketers on the platform (Admin only).
+            </summary>
+            <param name="topCount">Number of top performers to return (default: 10).</param>
+            <returns>Returns a ranked list of top-performing marketers.</returns>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.CampaignController">
+            <summary>
+            Controller for managing campaigns including CRUD operations, applications, and statistics
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetCampaigns(Affiliance_core.Dto.CampaignDto.CampaignFilterDto)">
+            <summary>
+            Get campaigns with filtering options
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetActiveCampaigns(System.Int32,System.Int32)">
+            <summary>
+            Get active campaigns only
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetCampaignById(System.Int32)">
+            <summary>
+            Get campaign details by ID
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetCampaignsByCategory(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Get campaigns by category
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetCampaignsByCompany(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Get campaigns by company
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.SearchCampaigns(Affiliance_core.Dto.CampaignDto.CampaignSearchDto)">
+            <summary>
+            Search campaigns with advanced filters
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetCampaignsByStatus(Affiliance_core.Entites.CampaignStatus,System.Int32,System.Int32)">
+            <summary>
+            Get campaigns by status
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetRecommendedCampaigns(System.Int32)">
+            <summary>
+            Get AI-recommended campaigns for current marketer
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetMyCampaigns(Affiliance_core.Dto.CampaignDto.CampaignFilterDto)">
+            <summary>
+            Get company's own campaigns
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetMyCampaignById(System.Int32)">
+            <summary>
+            Get company's own campaign by ID
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetCampaignApplications(System.Int32,System.Nullable{Affiliance_core.Entites.ApplicationStatus},System.Int32,System.Int32)">
+            <summary>
+            Get applications for a specific campaign (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.GetCampaignStatistics(System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Get campaign statistics
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.ApplyToCampaign(System.Int32)">
+            <summary>
+            Apply to a campaign (Marketer only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.WithdrawApplication(System.Int32)">
+            <summary>
+            Withdraw application from campaign (Marketer only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.CreateCampaign(Affiliance_core.Dto.CampaignDto.CreateCampaignDto)">
+            <summary>
+            Create new campaign (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.ApproveApplication(System.Int32,Affiliance_core.Dto.CampaignDto.CampaignApplicationActionDto)">
+            <summary>
+            Approve marketer application (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.RejectApplication(System.Int32,Affiliance_core.Dto.CampaignDto.CampaignApplicationActionDto)">
+            <summary>
+            Reject marketer application (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.UpdateCampaign(System.Int32,Affiliance_core.Dto.CampaignDto.UpdateCampaignDto)">
+            <summary>
+            Update campaign (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.UpdateCampaignStatus(System.Int32,Affiliance_core.Entites.CampaignStatus)">
+            <summary>
+            Update campaign status (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.PauseCampaign(System.Int32)">
+            <summary>
+            Pause active campaign (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.ResumeCampaign(System.Int32)">
+            <summary>
+            Resume paused campaign (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.ApproveCampaign(System.Int32,System.String)">
+            <summary>
+            Approve pending campaign (Admin only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.RejectCampaign(System.Int32,System.String)">
+            <summary>
+            Reject pending campaign (Admin only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CampaignController.DeleteCampaign(System.Int32)">
+            <summary>
+            Delete campaign (Company owner only)
+            Soft delete if has activity, hard delete otherwise
+            </summary>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.CategoryController">
+            <summary>
+            Controller for managing categories including CRUD operations and hierarchy management.
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.GetAllCategories">
+            <summary>
+            Get all categories
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.GetRootCategories">
+            <summary>
+            Get root categories (categories without parent)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.GetCategoryById(System.Int32)">
+            <summary>
+            Get category by ID with full details
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.GetCategoryChildren(System.Int32)">
+            <summary>
+            Get children of a category
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.GetCategoryHierarchy">
+            <summary>
+            Get category hierarchy (tree structure)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.GetCategoryBySlug(System.String)">
+            <summary>
+            Get category by slug
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.GetCategoryCampaigns(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Get campaigns for a category (paged)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.CreateCategory(Affiliance_core.Dto.CategoryDto.CreateCategoryDto)">
+            <summary>
+            Create a new category
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.CreateCategoriesBulk(System.Collections.Generic.List{Affiliance_core.Dto.CategoryDto.CreateCategoryDto})">
+            <summary>
+            Create multiple categories at once
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.UpdateCategory(System.Int32,Affiliance_core.Dto.CategoryDto.UpdateCategoryDto)">
+            <summary>
+            Update a category
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.DeleteCategory(System.Int32)">
+            <summary>
+            Delete a category
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CategoryController.DeleteCategorySafe(System.Int32)">
+            <summary>
+            Delete a category safely (checks for campaigns)
+            </summary>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.ChatbotController">
+            <summary>
+            Controller for chatbot interactions.
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ChatbotController.SendMessage(Affiliance_core.Dto.ChatbotDto.ChatbotRequestDto)">
+            <summary>
+            Sends a message to the chatbot and returns the response.
+            Accepts text, image, and/or audio inputs.
+            </summary>
+            <param name="request">The chatbot request containing text, image, and/or audio.</param>
+            <returns>Returns the chatbot response.</returns>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.CompanyController">
+            <summary>
+            Controller for managing company operations including profile, statistics, and admin approvals
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.GetCompanyById(System.Int32)">
+            <summary>
+            Get company details by ID
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.SearchCompanies(System.String,System.Int32,System.Int32)">
+            <summary>
+            Search companies by keyword
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.GetMyProfile">
+            <summary>
+            Get my company profile (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.GetMyStatistics(System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Get my company statistics (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.UpdateMyProfile(Affiliance_core.Dto.CampanyDto.UpdateCompanyDto)">
+            <summary>
+            Update my company information (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.UpdateMyLogo(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Update my company logo (Company owner only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.GetPendingCompanies(System.Int32,System.Int32)">
+            <summary>
+            Get all pending companies (for approval) - Admin only
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.GetVerifiedCompanies(System.Int32,System.Int32)">
+            <summary>
+            Get all verified companies - Admin only
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.GetAllCompanies(Affiliance_core.Dto.CampanyDto.CompanyFilterDto)">
+            <summary>
+            Get all companies with filters - Admin only
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.ApproveCompany(System.Int32,Affiliance_core.Dto.CampanyDto.CompanyActionDto)">
+            <summary>
+            Approve company (Admin only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.RejectCompany(System.Int32,Affiliance_core.Dto.CampanyDto.CompanyActionDto)">
+            <summary>
+            Reject company (Admin only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.VerifyCompany(System.Int32)">
+            <summary>
+            Verify company documents (Admin only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.SuspendCompany(System.Int32,Affiliance_core.Dto.CampanyDto.CompanyActionDto)">
+            <summary>
+            Suspend company (Admin only)
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.CompanyController.ReactivateCompany(System.Int32)">
+            <summary>
+            Reactivate company (Admin only)
+            </summary>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.ComplaintController">
+            <summary>
+            Controller for managing complaints including creation, resolution, and admin statistics.
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ComplaintController.CreateComplaint(Affiliance_core.Dto.ComplaintDto.CreateComplaintDto)">
+            <summary>
+            Creates a new complaint (any authenticated user).
+            </summary>
+            <param name="dto">Complaint details including subject, description, and target user.</param>
+            <returns>Returns the created complaint.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ComplaintController.GetMyComplaints(Affiliance_core.Dto.ComplaintDto.ComplaintFilterDto)">
+            <summary>
+            Gets complaints submitted by the current user (any authenticated user).
+            </summary>
+            <param name="filter">Filter options such as status and pagination.</param>
+            <returns>Returns a paginated list of the user's complaints.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ComplaintController.GetComplaintsAgainstMe(Affiliance_core.Dto.ComplaintDto.ComplaintFilterDto)">
+            <summary>
+            Gets complaints filed against the current user (any authenticated user).
+            </summary>
+            <param name="filter">Filter options such as status and pagination.</param>
+            <returns>Returns a paginated list of complaints against the user.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ComplaintController.GetComplaintDetails(System.Int32)">
+            <summary>
+            Gets details of a specific complaint (any authenticated user, must be involved).
+            </summary>
+            <param name="id">Complaint ID.</param>
+            <returns>Returns complaint details.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ComplaintController.GetAllComplaints(Affiliance_core.Dto.ComplaintDto.ComplaintFilterDto)">
+            <summary>
+            Gets all complaints with filters (Admin only).
+            </summary>
+            <param name="filter">Filter options such as status, date range, and pagination.</param>
+            <returns>Returns a paginated list of all complaints.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ComplaintController.ResolveComplaint(System.Int32,Affiliance_core.Dto.ComplaintDto.ResolveComplaintDto)">
+            <summary>
+            Resolves a complaint (Admin only).
+            </summary>
+            <param name="id">Complaint ID.</param>
+            <param name="dto">Resolution details and notes.</param>
+            <returns>Returns the resolution result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ComplaintController.GetComplaintStatistics">
+            <summary>
+            Gets complaint statistics for the platform (Admin only).
+            </summary>
+            <returns>Returns aggregated complaint statistics.</returns>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.NotificationController">
+            <summary>
+            Controller for managing user notifications and preferences (authenticated users).
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.NotificationController.GetMyNotifications(Affiliance_core.Dto.NotificationDto.NotificationFilterDto)">
+            <summary>
+            Gets notifications for the current user (authenticated users).
+            </summary>
+            <param name="filter">Filter options such as read status and pagination.</param>
+            <returns>Returns a paginated list of notifications.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.NotificationController.GetNotificationSummary">
+            <summary>
+            Gets a notification summary for the current user (authenticated users).
+            </summary>
+            <returns>Returns summary counts such as unread totals.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.NotificationController.MarkAsRead(System.Int32)">
+            <summary>
+            Marks a notification as read (authenticated users).
+            </summary>
+            <param name="id">Notification ID.</param>
+            <returns>Returns the update result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.NotificationController.MarkAllAsRead">
+            <summary>
+            Marks all notifications as read (authenticated users).
+            </summary>
+            <returns>Returns the update result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.NotificationController.DeleteNotification(System.Int32)">
+            <summary>
+            Deletes a notification (authenticated users).
+            </summary>
+            <param name="id">Notification ID.</param>
+            <returns>Returns the deletion result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.NotificationController.GetNotificationPreferences">
+            <summary>
+            Gets notification preferences for the current user (authenticated users).
+            </summary>
+            <returns>Returns the current notification preference settings.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.NotificationController.UpdateNotificationPreference(Affiliance_core.Dto.NotificationDto.UpdateNotificationPreferenceDto)">
+            <summary>
+            Updates notification preferences for the current user (authenticated users).
+            </summary>
+            <param name="dto">Preference update payload.</param>
+            <returns>Returns the update result.</returns>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.PaymentController">
+            <summary>
+            Controller for marketer payments, withdrawals, and admin financial actions.
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.CreateWithdrawalRequest(Affiliance_core.Dto.PaymentDto.CreateWithdrawalRequestDto)">
+            <summary>
+            Creates a withdrawal request for the current marketer (Marketer only).
+            </summary>
+            <param name="dto">Withdrawal details such as amount and payment method.</param>
+            <returns>Returns the created withdrawal request result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.GetWithdrawalHistory(Affiliance_core.Dto.PaymentDto.WithdrawalFilterDto)">
+            <summary>
+            Gets withdrawal history for the current marketer (Marketer only).
+            </summary>
+            <param name="filter">Filter options such as status and date range.</param>
+            <returns>Returns a paginated list of withdrawal requests.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.GetBalance">
+            <summary>
+            Gets the current marketer balance (Marketer only).
+            </summary>
+            <returns>Returns the available balance.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.GetEarningsByCampaign(System.Int32)">
+            <summary>
+            Gets marketer earnings for a specific campaign (Marketer only).
+            </summary>
+            <param name="campaignId">The campaign ID.</param>
+            <returns>Returns earnings for the given campaign.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.GetAllEarnings">
+            <summary>
+            Gets marketer earnings across all campaigns (Marketer only).
+            </summary>
+            <returns>Returns aggregated earnings.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.AddPaymentMethod(Affiliance_core.Dto.PaymentDto.CreatePaymentMethodDto)">
+            <summary>
+            Adds a payment method for the current marketer (Marketer only).
+            </summary>
+            <param name="dto">Payment method details.</param>
+            <returns>Returns the created payment method.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.GetPaymentMethods">
+            <summary>
+            Gets all payment methods for the current marketer (Marketer only).
+            </summary>
+            <returns>Returns a list of payment methods.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.UpdatePaymentMethod(System.Int32,Affiliance_core.Dto.PaymentDto.UpdatePaymentMethodDto)">
+            <summary>
+            Updates a payment method for the current marketer (Marketer only).
+            </summary>
+            <param name="id">Payment method ID.</param>
+            <param name="dto">Updated payment method details.</param>
+            <returns>Returns the updated payment method.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.DeletePaymentMethod(System.Int32)">
+            <summary>
+            Deletes a payment method for the current marketer (Marketer only).
+            </summary>
+            <param name="id">Payment method ID.</param>
+            <returns>Returns the deletion result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.GetAllWithdrawalRequests(Affiliance_core.Dto.PaymentDto.WithdrawalFilterDto)">
+            <summary>
+            Gets all withdrawal requests with filters (Admin only).
+            </summary>
+            <param name="filter">Filter options such as status and date range.</param>
+            <returns>Returns a paginated list of withdrawal requests.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.ApproveWithdrawal(System.Int32,Affiliance_core.Dto.PaymentDto.ProcessWithdrawalDto)">
+            <summary>
+            Approves a withdrawal request (Admin only).
+            </summary>
+            <param name="id">Withdrawal request ID.</param>
+            <param name="dto">Processing details such as notes and transfer info.</param>
+            <returns>Returns the approval result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.RejectWithdrawal(System.Int32,Affiliance_core.Dto.PaymentDto.ProcessWithdrawalDto)">
+            <summary>
+            Rejects a withdrawal request (Admin only).
+            </summary>
+            <param name="id">Withdrawal request ID.</param>
+            <param name="dto">Rejection details.</param>
+            <returns>Returns the rejection result.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.PaymentController.GetFinancialReports(System.DateTime,System.DateTime)">
+            <summary>
+            Gets financial reports for a date range (Admin only).
+            </summary>
+            <param name="startDate">Report start date.</param>
+            <param name="endDate">Report end date.</param>
+            <returns>Returns summarized financial reports.</returns>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.ReviewController">
+            <summary>
+            Controller for managing marketer review operations.
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ReviewController.GetMyReviews(Affiliance_core.Dto.ReviewDto.ReviewFilterDto)">
+            <summary>
+            Retrieves reviews received by the authenticated marketer.
+            </summary>
+            <param name="filter">Filter criteria for reviews such as rating and campaign ID.</param>
+            <returns>Returns a paginated list of reviews received.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ReviewController.GetReviewsGiven(System.Int32,System.Int32)">
+            <summary>
+            Retrieves reviews given by the authenticated marketer.
+            </summary>
+            <param name="page">Page number.</param>
+            <param name="pageSize">Number of items per page.</param>
+            <returns>Returns a paginated list of reviews given.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.ReviewController.GetAverageRating">
+            <summary>
+            Retrieves the average rating for the authenticated marketer.
+            </summary>
+            <returns>Returns the average rating score.</returns>
+        </member>
+        <member name="T:Affiliance_Api.Controllers.TrackingLinkController">
+            <summary>
+            Controller for managing tracking links for marketers.
+            </summary>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.TrackingLinkController.GetMyTrackingLinks(Affiliance_core.Dto.TrackingLinkDto.TrackingLinkFilterDto)">
+            <summary>
+            Retrieves tracking links generated by the authenticated marketer.
+            </summary>
+            <param name="filter">Filter criteria regarding campaign and active status.</param>
+            <returns>Returns a paginated list of tracking links.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.TrackingLinkController.GetTrackingLinkById(System.Int32)">
+            <summary>
+            Retrieves a specific tracking link by its ID.
+            </summary>
+            <param name="linkId">The ID of the tracking link.</param>
+            <returns>Returns the detailed information of the tracking link.</returns>
+        </member>
+        <member name="M:Affiliance_Api.Controllers.TrackingLinkController.GetTrackingLinkStatistics(System.Int32)">
+            <summary>
+            Retrieves statistics for a specific tracking link.
+            </summary>
+            <param name="linkId">The ID of the tracking link.</param>
+            <returns>Returns statistics including clicks, conversions, and earnings for the link.</returns>
+        </member>
+        <member name="T:Affiliance.Controllers.MarketerController">
+            <summary>
+            Controller for managing marketer operations including dashboard, profile, applications, and statistics.
+            </summary>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetDashboard">
+            <summary>
+            Retrieves the dashboard data for the authenticated marketer.
+            </summary>
+            <returns>Returns the marketer's dashboard statistics and recent activities.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetStatistics(System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Retrieves statistics for the authenticated marketer within a specified date range.
+            </summary>
+            <param name="startDate">The start date for the statistics filter (optional).</param>
+            <param name="endDate">The end date for the statistics filter (optional).</param>
+            <returns>Returns statistics including conversions, clicks, and earnings.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetEarningsReport(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.String)">
+            <summary>
+            Retrieves the earnings report for the authenticated marketer.
+            </summary>
+            <param name="startDate">The start date for the report (optional).</param>
+            <param name="endDate">The end date for the report (optional).</param>
+            <param name="groupBy">The grouping interval (e.g., "month", "week", "day"). Default is "month".</param>
+            <returns>Returns a report of earnings grouped by the specified interval.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetPerformanceHistory">
+            <summary>
+            Retrieves the performance history of the authenticated marketer.
+            </summary>
+            <returns>Returns a list of performance scores over time.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetMyApplications(Affiliance_core.Dto.MarkterDto.ApplicationFilterDto)">
+            <summary>
+            Retrieves a paginated list of campaign applications for the authenticated marketer.
+            </summary>
+            <param name="filter">The filter criteria including status, campaign ID, and pagination.</param>
+            <returns>Returns a paginated list of campaign applications.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetApplicationById(System.Int32)">
+            <summary>
+            Retrieves a specific campaign application by its ID.
+            </summary>
+            <param name="applicationId">The ID of the application to retrieve.</param>
+            <returns>Returns the detailed information of the campaign application.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetAiSuggestions(System.Int32)">
+            <summary>
+            Retrieves AI-powered campaign suggestions for the authenticated marketer.
+            </summary>
+            <param name="limit">The maximum number of suggestions to return (default is 10).</param>
+            <returns>Returns a list of suggested campaigns based on marketer profile and history.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetPersonalityTestResults">
+            <summary>
+            Retrieves the results of the personality test for the authenticated marketer.
+            </summary>
+            <returns>Returns the personality test result/score.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UpdateProfile(Affiliance_core.Dto.MarkterDto.UpdateMarketerProfileDto)">
+            <summary>
+            Updates the authenticated marketer's profile information.
+            </summary>
+            <param name="dto">The profile update data containing bio, niche, social links, etc.</param>
+            <returns>Returns the updated profile data.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UpdateCv(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Updates the authenticated marketer's CV file.
+            </summary>
+            <param name="cvFile">The new CV file to upload.</param>
+            <returns>Returns the URL or path of the uploaded CV.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UpdateNationalId(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Updates the authenticated marketer's National ID document.
+            </summary>
+            <param name="nationalIdFile">The new National ID file to upload.</param>
+            <returns>Returns the URL or path of the uploaded document.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UpdateSkills(System.String)">
+            <summary>
+            Updates the skills list for the authenticated marketer.
+            </summary>
+            <param name="skills">A string representation of the skills.</param>
+            <returns>Returns true if update was successful.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UpdateBio(System.String)">
+            <summary>
+            Updates the bio for the authenticated marketer.
+            </summary>
+            <param name="bio">The new bio text.</param>
+            <returns>Returns true if update was successful.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UpdateNiche(System.String)">
+            <summary>
+            Updates the niche for the authenticated marketer.
+            </summary>
+            <param name="niche">The new niche identifier or name.</param>
+            <returns>Returns true if update was successful.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UpdateSocialLinks(System.String)">
+            <summary>
+            Updates the social media links for the authenticated marketer.
+            </summary>
+            <param name="socialLinks">A string representation or JSON of social links.</param>
+            <returns>Returns true if update was successful.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.SubmitPersonalityTest(Affiliance_core.Dto.MarkterDto.PersonalityTestDto)">
+            <summary>
+            Submits a personality test responses for the authenticated marketer.
+            </summary>
+            <param name="testDto">The personality test responses.</param>
+            <returns>Returns the result of the personality test.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.WithdrawApplication(System.Int32)">
+            <summary>
+            Withdraws a submitted campaign application.
+            </summary>
+            <param name="applicationId">The ID of the application to withdraw.</param>
+            <returns>Returns true if withdrawal was successful.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.VerifyMarketer(System.Int32)">
+            <summary>
+            Verifies a marketer account (Admin only).
+            </summary>
+            <param name="marketerId">The ID of the marketer to verify.</param>
+            <returns>Returns true if verification was successful.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UnverifyMarketer(System.Int32)">
+            <summary>
+            Unverifies a marketer account (Admin only).
+            </summary>
+            <param name="marketerId">The ID of the marketer to unverify.</param>
+            <returns>Returns true if unverification was successful.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.UpdatePerformanceScore(System.Int32,System.Decimal)">
+            <summary>
+            Updates the performance score for a marketer (Admin only).
+            </summary>
+            <param name="marketerId">The ID of the marketer.</param>
+            <param name="performanceScore">The new performance score value.</param>
+            <returns>Returns true if update was successful.</returns>
+        </member>
+        <member name="M:Affiliance.Controllers.MarketerController.GetPendingVerificationMarketers(System.Int32,System.Int32)">
+            <summary>
+            Retrieves a paginated list of marketers pending verification (Admin only).
+            </summary>
+            <param name="page">Page number.</param>
+            <param name="pageSize">Number of items per page.</param>
+            <returns>Returns a paginated list of marketers waiting for verification.</returns>
+        </member>
+    </members>
+</doc>
